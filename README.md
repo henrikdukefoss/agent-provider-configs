@@ -3,7 +3,7 @@
 Copy-paste configs for pointing AI coding agents at any OpenAI-compatible or Anthropic-compatible API:
 a gateway, a router, another model vendor, or a server on your own machine.
 
-31 agents plus the Magpie provider manager, 21 provider presets, a source link for every key. Last checked: **2026-10-15**.
+31 agents plus the Magpie provider manager, 22 provider presets, a source link for every key. Last checked: **2026-10-15**.
 
 ## How do I point an AI coding agent at a custom OpenAI-compatible API?
 
@@ -16,7 +16,7 @@ Where they go depends on the agent:
 - **Cline, Roo Code, Cursor, Copilot, JetBrains** have an "OpenAI Compatible" option in their settings UI.
 - Most other agents take a JSON or YAML provider entry. Find yours in the table, copy the block, replace the three placeholders.
 
-Placeholders used everywhere: `https://YOUR_PROVIDER/v1`, `YOUR_PROVIDER_API_KEY`, `MODEL_ID`. Real values for 21 providers are in [Provider presets](#provider-presets).
+Placeholders used everywhere: `https://YOUR_PROVIDER/v1`, `YOUR_PROVIDER_API_KEY`, `MODEL_ID`. Real values for 22 providers are in [Provider presets](#provider-presets).
 
 ### The four mistakes behind most "404" and "model not found" errors
 
@@ -77,6 +77,7 @@ Base URLs as each provider's own docs state them. "Anthropic base URL" is the va
 
 | Provider | OpenAI-compatible base URL | Anthropic base URL | Responses API | Model ID format | How you pay | Source |
 | --- | --- | --- | :---: | --- | --- | --- |
+| Anti-Refusal | `https://api.antirefusal.com/v1` | | | bare (`qwen4-35b-uncensored`) | prepaid, per token | [docs](https://antirefusal.com/en/docs), [models](https://antirefusal.com/models.json) |
 | Cloudflare AI Gateway | `https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/compat` | pass-through to Anthropic only | | `provider/model` | core features free; 5% fee on Unified Billing credits | [docs](https://developers.cloudflare.com/ai-gateway/usage/chat-completion/) |
 | LiteLLM proxy (self-hosted) | `http://localhost:4000` | `http://localhost:4000` | yes | names from your proxy config | self-hosted, you bring upstream keys | [docs](https://docs.litellm.ai/docs/tutorials/claude_responses_api) |
 | OpenRouter | `https://openrouter.ai/api/v1` | `https://openrouter.ai/api` | yes | `vendor/model` | pay per token; fee on credit purchases | [docs](https://openrouter.ai/docs/quickstart), [Claude Code](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration) |
@@ -115,6 +116,7 @@ Using Magpie? One click adds Standard Compute as a provider (you paste your key 
 
 Blank cells mean the provider's docs don't document that API; it may still exist. Notes:
 
+- **Anti-Refusal** has no `GET /v1/models`. Skip the model list and set the model ID by hand. Row added 2026-12-24, copied from its docs.
 - **Z.ai paths end in `/v4`**, not `/v1`. Use them as given.
 - **Alibaba's** older `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` still appears in guides; Alibaba asks users to move to the workspace URL. Keys only work in the region where they were created.
 - **Cloudflare** authenticates with a `cf-aig-authorization: Bearer <token>` header. Its Anthropic URL forwards to Anthropic only.
