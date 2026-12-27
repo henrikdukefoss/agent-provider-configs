@@ -3,7 +3,7 @@
 Copy-paste configs for pointing AI coding agents at any OpenAI-compatible or Anthropic-compatible API:
 a gateway, a router, another model vendor, or a server on your own machine.
 
-31 agents plus the Magpie provider manager, 21 provider presets, a source link for every key. Last checked: **2026-10-15**.
+31 agents plus the Magpie provider manager, 22 provider presets, a source link for every key. Last checked: **2026-10-15**.
 
 ## How do I point an AI coding agent at a custom OpenAI-compatible API?
 
@@ -16,7 +16,7 @@ Where they go depends on the agent:
 - **Cline, Roo Code, Cursor, Copilot, JetBrains** have an "OpenAI Compatible" option in their settings UI.
 - Most other agents take a JSON or YAML provider entry. Find yours in the table, copy the block, replace the three placeholders.
 
-Placeholders used everywhere: `https://YOUR_PROVIDER/v1`, `YOUR_PROVIDER_API_KEY`, `MODEL_ID`. Real values for 21 providers are in [Provider presets](#provider-presets).
+Placeholders used everywhere: `https://YOUR_PROVIDER/v1`, `YOUR_PROVIDER_API_KEY`, `MODEL_ID`. Real values for 22 providers are in [Provider presets](#provider-presets).
 
 ### The four mistakes behind most "404" and "model not found" errors
 
@@ -84,6 +84,7 @@ Base URLs as each provider's own docs state them. "Anthropic base URL" is the va
 | Requesty | `https://router.requesty.ai/v1` | `https://router.requesty.ai` | yes | `provider/model` | pay per token; fee on credit top-ups | [docs](https://docs.requesty.ai/quickstart), [Claude Code](https://docs.requesty.ai/integrations/claude-code) |
 | Standard Compute | `https://api.stdcmpt.com/v1` | `https://api.stdcmpt.com` | yes | `vendor/model`, or `standardcompute` to let it pick | flat monthly plan from $19, stops at budget | [docs](https://docs.standardcompute.com/) |
 | Vercel AI Gateway | `https://ai-gateway.vercel.sh/v1` | `https://ai-gateway.vercel.sh` | yes | `provider/model` | pay per token at provider list price | [docs](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions), [Anthropic API](https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api) |
+| [Vooqi API](https://vooqi.xyz/) | `https://vooqi.xyz/v1` | `https://vooqi.xyz` (Claude-group key required) | documented for GPT-group keys; not runtime-tested | exact `id` from `GET /v1/models` for the selected key group | prepaid balance; usage billed by model and group | [docs](https://vooqi.xyz/docs/guide.md) |
 
 [![Add to Magpie](https://usemagpie.ai/img/add-to-magpie.svg)](https://usemagpie.ai/import#name=Standard+Compute&id=standardcompute&chat=https%3A%2F%2Fapi.stdcmpt.com%2Fv1&anthropic=https%3A%2F%2Fapi.stdcmpt.com&website=https%3A%2F%2Fstandardcompute.com&keys=https%3A%2F%2Fstandardcompute.com%2Fdashboard%2Fapi-keys&icon=https%3A%2F%2Fstandardcompute.com%2Fapple-icon.png)
 
@@ -121,6 +122,7 @@ Blank cells mean the provider's docs don't document that API; it may still exist
 - **LiteLLM** has two Anthropic routes: the unified `http://localhost:4000` (every model in your config) and `/anthropic` (pass-through to Anthropic only).
 - **Portkey** with Claude Code also needs `ANTHROPIC_CUSTOM_HEADERS` carrying `x-portkey-api-key` and `x-portkey-provider`.
 - **Ollama and LM Studio** need a key value even though they ignore it (`ollama`, `lmstudio`).
+- **Vooqi API:** Last checked: **2026-12-28 (Asia/Shanghai)** against the linked provider guide; documentation only, **not runtime-tested**. This check applies only to the Vooqi API row.
 - Local servers only work with agents that call the API from your machine. **Cursor** calls it from Cursor's servers, so it needs a public HTTPS URL.
 
 Something wrong or missing? [Open a PR](CONTRIBUTING.md) with a link to the provider's docs.
