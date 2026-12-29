@@ -3,7 +3,7 @@
 Copy-paste configs for pointing AI coding agents at any OpenAI-compatible or Anthropic-compatible API:
 a gateway, a router, another model vendor, or a server on your own machine.
 
-31 agents plus the Magpie provider manager, 21 provider presets, a source link for every key. Last checked: **2026-10-15**.
+31 agents plus the Magpie provider manager, 22 provider presets, a source link for every key. Last checked: **2026-10-15**.
 
 ## How do I point an AI coding agent at a custom OpenAI-compatible API?
 
@@ -16,7 +16,7 @@ Where they go depends on the agent:
 - **Cline, Roo Code, Cursor, Copilot, JetBrains** have an "OpenAI Compatible" option in their settings UI.
 - Most other agents take a JSON or YAML provider entry. Find yours in the table, copy the block, replace the three placeholders.
 
-Placeholders used everywhere: `https://YOUR_PROVIDER/v1`, `YOUR_PROVIDER_API_KEY`, `MODEL_ID`. Real values for 21 providers are in [Provider presets](#provider-presets).
+Placeholders used everywhere: `https://YOUR_PROVIDER/v1`, `YOUR_PROVIDER_API_KEY`, `MODEL_ID`. Real values for 22 providers are in [Provider presets](#provider-presets).
 
 ### The four mistakes behind most "404" and "model not found" errors
 
@@ -82,6 +82,7 @@ Base URLs as each provider's own docs state them. "Anthropic base URL" is the va
 | OpenRouter | `https://openrouter.ai/api/v1` | `https://openrouter.ai/api` | yes | `vendor/model` | pay per token; fee on credit purchases | [docs](https://openrouter.ai/docs/quickstart), [Claude Code](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration) |
 | Portkey | `https://api.portkey.ai/v1` | `https://api.portkey.ai` | yes | `@provider-slug/model` | see Portkey pricing | [docs](https://portkey.ai/docs/api-reference/inference-api/introduction), [Claude Code](https://portkey.ai/docs/integrations/libraries/claude-code) |
 | Requesty | `https://router.requesty.ai/v1` | `https://router.requesty.ai` | yes | `provider/model` | pay per token; fee on credit top-ups | [docs](https://docs.requesty.ai/quickstart), [Claude Code](https://docs.requesty.ai/integrations/claude-code) |
+| RunAIAPI | `https://runaiapi.com/api/v1` | `https://runaiapi.com/api` | yes | `model` (e.g. `claude-sonnet-5-6`, `codex-gpt-6.3-astra`) | pay per token from prepaid credits; no card top-up fee | [docs](https://runaiapi.com/docs), [Claude Code](https://runaiapi.com/integrations/claude-code), [Grok Build](https://runaiapi.com/integrations/grok-build) |
 | Standard Compute | `https://api.stdcmpt.com/v1` | `https://api.stdcmpt.com` | yes | `vendor/model`, or `standardcompute` to let it pick | flat monthly plan from $19, stops at budget | [docs](https://docs.standardcompute.com/) |
 | Vercel AI Gateway | `https://ai-gateway.vercel.sh/v1` | `https://ai-gateway.vercel.sh` | yes | `provider/model` | pay per token at provider list price | [docs](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions), [Anthropic API](https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api) |
 
